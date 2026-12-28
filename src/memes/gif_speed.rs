@@ -1,10 +1,10 @@
 use crate::gif_utils::{GifMode, register_gif_edit_meme};
 
 macro_rules! register_gif_speed {
-    ($key:literal, $keyword:literal, $speed:expr) => {
+    ($key:literal, $keyword:literal, $alias:literal, $speed:expr) => {
         register_gif_edit_meme!(
             $key,
-            &[$keyword],
+            &[$keyword, $alias],
             GifMode::Speed($speed),
             (2026, 11, 12),
             (2026, 11, 12),
@@ -12,15 +12,15 @@ macro_rules! register_gif_speed {
     };
 }
 
-register_gif_speed!("gif_speed_2", "加速2", 2);
-register_gif_speed!("gif_speed_3", "加速3", 3);
-register_gif_speed!("gif_speed_4", "加速4", 4);
-register_gif_speed!("gif_speed_5", "加速5", 5);
-register_gif_speed!("gif_speed_6", "加速6", 6);
-register_gif_speed!("gif_speed_7", "加速7", 7);
-register_gif_speed!("gif_speed_8", "加速8", 8);
-register_gif_speed!("gif_speed_9", "加速9", 9);
-register_gif_speed!("gif_speed_10", "加速10", 10);
+register_gif_speed!("gif_speed_2", "加速2", "快放2", 2);
+register_gif_speed!("gif_speed_3", "加速3", "快放3", 3);
+register_gif_speed!("gif_speed_4", "加速4", "快放4", 4);
+register_gif_speed!("gif_speed_5", "加速5", "快放5", 5);
+register_gif_speed!("gif_speed_6", "加速6", "快放6", 6);
+register_gif_speed!("gif_speed_7", "加速7", "快放7", 7);
+register_gif_speed!("gif_speed_8", "加速8", "快放8", 8);
+register_gif_speed!("gif_speed_9", "加速9", "快放9", 9);
+register_gif_speed!("gif_speed_10", "加速10", "快放10", 10);
 
 #[cfg(test)]
 mod tests {
@@ -125,7 +125,10 @@ mod tests {
 
         for (speed, meme) in &found {
             let info = meme.info();
-            assert_eq!(info.keywords, vec![format!("加速{speed}")]);
+            assert_eq!(
+                info.keywords,
+                vec![format!("加速{speed}"), format!("快放{speed}")]
+            );
             assert!(info.params.options.is_empty());
             assert_eq!(info.params.min_images, 1);
             assert_eq!(info.params.max_images, 1);

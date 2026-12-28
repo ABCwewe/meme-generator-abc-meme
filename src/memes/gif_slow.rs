@@ -1,10 +1,10 @@
 use crate::gif_utils::{GifMode, register_gif_edit_meme};
 
 macro_rules! register_gif_slow {
-    ($key:literal, $keyword:literal, $factor:expr) => {
+    ($key:literal, $keyword:literal, $alias:literal, $factor:expr) => {
         register_gif_edit_meme!(
             $key,
-            &[$keyword],
+            &[$keyword, $alias],
             GifMode::Slow($factor),
             (2026, 11, 13),
             (2026, 11, 13),
@@ -12,15 +12,15 @@ macro_rules! register_gif_slow {
     };
 }
 
-register_gif_slow!("gif_slow_2", "减速2", 2);
-register_gif_slow!("gif_slow_3", "减速3", 3);
-register_gif_slow!("gif_slow_4", "减速4", 4);
-register_gif_slow!("gif_slow_5", "减速5", 5);
-register_gif_slow!("gif_slow_6", "减速6", 6);
-register_gif_slow!("gif_slow_7", "减速7", 7);
-register_gif_slow!("gif_slow_8", "减速8", 8);
-register_gif_slow!("gif_slow_9", "减速9", 9);
-register_gif_slow!("gif_slow_10", "减速10", 10);
+register_gif_slow!("gif_slow_2", "减速2", "慢放2", 2);
+register_gif_slow!("gif_slow_3", "减速3", "慢放3", 3);
+register_gif_slow!("gif_slow_4", "减速4", "慢放4", 4);
+register_gif_slow!("gif_slow_5", "减速5", "慢放5", 5);
+register_gif_slow!("gif_slow_6", "减速6", "慢放6", 6);
+register_gif_slow!("gif_slow_7", "减速7", "慢放7", 7);
+register_gif_slow!("gif_slow_8", "减速8", "慢放8", 8);
+register_gif_slow!("gif_slow_9", "减速9", "慢放9", 9);
+register_gif_slow!("gif_slow_10", "减速10", "慢放10", 10);
 
 #[cfg(test)]
 mod tests {
@@ -74,7 +74,10 @@ mod tests {
 
         for (factor, meme) in &found {
             let info = meme.info();
-            assert_eq!(info.keywords, vec![format!("减速{factor}")]);
+            assert_eq!(
+                info.keywords,
+                vec![format!("减速{factor}"), format!("慢放{factor}")]
+            );
             assert!(info.params.options.is_empty());
             assert_eq!(info.params.min_images, 1);
             assert_eq!(info.params.max_images, 1);
